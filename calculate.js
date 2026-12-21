@@ -324,8 +324,6 @@ function init() {
     }
   });
 
-  const massForm = 'UF₆';
-
   document.querySelectorAll('.assay-unit').forEach(span => {
     span.textContent = '% ²³⁵U';
   });
@@ -414,7 +412,7 @@ function init() {
       const res = computeFeedSwuForOneKg(xp, xw, xf);
       byId('feed1').value = res.F.toFixed(6);
       byId('swu1').value = res.swu.toFixed(3);
-      copyToClipboard(`${res.F.toFixed(6)} kg, ${res.swu.toFixed(3)} SWU`);
+      copyToClipboard(`${res.F.toFixed(6)} kg U as UF₆ feed, ${res.swu.toFixed(3)} SWU`);
        
     } catch (err) {
       Swal.fire({ icon: 'error', title: 'Error', text: err.message });
@@ -441,7 +439,7 @@ function init() {
       const res = computeFeedSwu(xp, xw, xf, P);
       byId('feed2').value = toDisplayMass(res.F);
       byId('swu2').value = res.swu.toFixed(3);
-      copyToClipboard(`${toDisplayMass(res.F)} ${massForm}, ${res.swu.toFixed(3)} SWU`);
+      copyToClipboard(`${toDisplayMass(res.F)} kg U as UF₆ feed, ${res.swu.toFixed(3)} SWU`);
       
     } catch (err) {
       Swal.fire({ icon: 'error', title: 'Error', text: err.message });
@@ -459,7 +457,7 @@ function init() {
       const res = computeEupSwu(xp, xw, xf, F);
       byId('P3').value = toDisplayMass(res.P);
       byId('swu3').value = res.swu.toFixed(3);
-      copyToClipboard(`${toDisplayMass(res.P)} ${massForm}, ${res.swu.toFixed(3)} SWU`);
+      copyToClipboard(`${toDisplayMass(res.P)} kg U EUP, ${res.swu.toFixed(3)} SWU`);
        
     } catch (err) {
       Swal.fire({ icon: 'error', title: 'Error', text: err.message });
@@ -477,7 +475,7 @@ function init() {
       const res = computeFeedEupFromSwu(xp, xw, xf, S);
       byId('P4').value = res.P.toFixed(6);
       byId('feed4').value = toDisplayMass(res.F);
-      copyToClipboard(`${res.P.toFixed(6)} kg, ${toDisplayMass(res.F)} ${massForm} feed`);
+      copyToClipboard(`${res.P.toFixed(6)} kg U EUP, ${toDisplayMass(res.F)} kg U as UF₆ feed`);
        
     } catch (err) {
       Swal.fire({ icon: 'error', title: 'Error', text: err.message });
