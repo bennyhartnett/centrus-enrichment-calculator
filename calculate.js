@@ -5,8 +5,7 @@
  *  - Input parsing (assays, masses, numeric values)
  *  - Validation and error handling
  *  - Core enrichment math (mass balance, SWU calculation)
- *  - Optimized algorithm (golden-section search for optimum tails assay)
- *  - Performance safeguards (debounce, button disabling)
+ *  - Optimum tails assay search (fine grid scan of the tails range)
  *  - UX enhancements (Enter-key submission, copy-to-clipboard)
  * 
  *
@@ -18,35 +17,8 @@
 
 // Tiny epsilon to avoid division-by-zero or log(0)
 const EPS = 1e-9;
-// Maximum iterations for search algorithms
-const MAX_ITER = 100;
-// In-memory record of the last 20 calculations
-
-// Conversion factors for UF₆ to U mass
-const FORM_FACTORS = {
-  'UF₆': 352.019328978 / 238.02891,
-  'U₃O₈': 842.07873 / (3 * 238.02891),
-  'U metal': 1
-};
- 
 
 // --- Utility Functions ---
-/**
- * debounce
- * Prevents a function from being called more than once within the delay interval.
- * Useful for throttling rapid clicks.
- * @param {Function} fn - the function to debounce
- * @param {number} delay - milliseconds to wait before allowing next call
- * @returns {Function}
- */
-function debounce(fn, delay) {
-  let timer;
-  return function(...args) {
-    clearTimeout(timer);
-    timer = setTimeout(() => fn.apply(this, args), delay);
-  };
-}
-
 /**
  * copyToClipboard
  * Copies given text to the user's clipboard if supported.
@@ -58,24 +30,12 @@ function copyToClipboard(text) {
   navigator.clipboard.writeText(text).catch(err => console.error('Copy failed', err));
 }
 
-/**
- * parseFraction
- * Parses a decimal or fraction string like "1/2" into a number.
- * Returns NaN if parsing fails.
- * @param {string} str
- * @returns {number}
- */
-function parseFraction(str) {
-  return parseFloat(str.trim());
-}
-
 // --- Input Parsers ---
 /**
  * parseAssay
- * Parses an assay input (e.g., "5%", "0.05", "1/20") into a fraction [0,1].
+ * Parses an assay entered in percent (e.g. "4.95" or "4.95%") into a fraction.
  * Validates that the result is within (EPS, 1-EPS).
  * @param {string} raw - the raw input string
- * @param {HTMLSelectElement} unitSelect - <select> element indicating 'percent' or 'fraction'
  * @returns {number} fraction value
  * @throws Error if parse fails or value out of range
  */
@@ -93,10 +53,9 @@ function parseAssay(raw) {
 
 /**
  * parseMass
- * Parses a mass input (e.g., "100 g", "0.1 kg", "5 lb") into kilograms.
+ * Parses a mass in kilograms (e.g. "100").
  * Validates positive mass value.
  * @param {string} raw - raw input string
- * @param {HTMLSelectElement} unitSelect - <select> with 'kg','g','lb'
  * @returns {number} mass in kg
  * @throws Error if invalid or non-positive
  */
@@ -275,7 +234,7 @@ function computeFeedEupFromSwu(xp, xw, xf, S) {
 
 /**
  * findOptimumTails
- * Uses golden-section search to find tails assay xw minimizing cost per kg:
+ * Scans the tails range on a fine grid to find the xw minimizing cost per kg:
  * C = cf·(F/P) + cs·(SWU/P)
  * @param {number} xp - product assay
  * @param {number} xf - feed assay
@@ -516,7 +475,6 @@ function init() {
       });
     });
 
-  // Expose remover globally for inline handlers
   
 }
 
