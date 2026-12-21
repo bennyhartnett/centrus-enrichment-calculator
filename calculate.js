@@ -284,6 +284,9 @@ function computeFeedEupFromSwu(xp, xw, xf, S) {
  * @returns {{xw:number, F_per_P:number, swu_per_P:number, cost_per_P:number}}
  */
 function findOptimumTails(xp, xf, cf, cs, steps = 10000) {
+  if (!(xp > xf)) {
+    throw new Error('Product assay must be greater than feed assay');
+  }
   let best = { xw: 0, F_per_P: 0, swu_per_P: 0, cost_per_P: Infinity };
 
   for (let i = 1; i < steps; i++) {
