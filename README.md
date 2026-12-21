@@ -15,7 +15,6 @@ A lightweight, browser-based tool for exploring uranium enrichment scenarios. Al
 - [Usage](#usage)
 - [Formulas](#formulas)
 - [Development](#development)
-- [License](#license)
 - [Live Site](#live-site)
 
 ## Getting Started
@@ -48,7 +47,7 @@ in the browser:
 Assay inputs use percentages. After each calculation the result is automatically copied to your clipboard. Valid entries turn green while any errors are shown using SweetAlert2 dialogs. The page continues to work offline after the initial load and the responsive layout—with an animated gradient background—works well on mobile devices. Pressing **Enter** triggers the nearest calculator.
 
 ## Usage
-Open `enrichment-calculator.html` in your browser and fill in the values for the desired calculation. Press **Calculate** to see the results. Use the **Clear** button to reset a form if needed. All numeric fields accept decimal input. No build step or server is required—everything runs entirely in the browser.
+Serve the folder as described in [Getting Started](#getting-started), open `enrichment-calculator.html`, and fill in the values for the desired calculation. Press **Calculate** to see the results. Use the **Clear** button to reset a form if needed. All numeric fields accept decimal input. There is no build step, and all calculations run in the browser.
 
 ## Live Site
 A live demo is available at [`https://bennyhartnett.com/enrichment-calculator.html`](https://bennyhartnett.com/enrichment-calculator.html)
