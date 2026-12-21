@@ -324,14 +324,7 @@ function init() {
     }
   });
 
-  const massUnit = 'kg';
   const massForm = 'UF₆';
-
-  document.querySelectorAll('.mass-unit').forEach(span => {
-    span.textContent = massForm === 'U metal'
-      ? `${massUnit} U`
-      : `${massUnit} ${massForm}`;
-  });
 
   document.querySelectorAll('.assay-unit').forEach(span => {
     span.textContent = '% ²³⁵U';
